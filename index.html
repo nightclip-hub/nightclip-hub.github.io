@@ -172,7 +172,7 @@
       VIDEOS.filter(v => !v.vip && v.category === 'latest').forEach(v => {
         const div = document.createElement('div');
         div.className = 'grid-card';
-        div.innerHTML = `<div class="thumb-wrap"><img src="${v.thumb}" alt="${v.title}"><div class="play-sm">▶</div><span class="duration">${v.duration}</span></div><div class="card-info"><div class="card-title">${v.title}</div><div class="card-meta">${v.views} views • HD</div></div>`;
+        div.innerHTML = `<div class="thumb-wrap"><img src="${v.thumb}" alt="${v.title}"><div class="play-sm">▶</div><span class="duration">${v.duration}</span></div><div class="card-info"><div class="card-title">${v.title}</div><div class="card-meta">${v.views} views • HD</div>${v.desc ? `<div style="font-size:11px;color:#fbbf24;margin-top:6px;line-height:1.35;background:rgba(245,158,11,0.12);padding:5px 7px;border-radius:6px;border:1px dashed #f59e0b;">${v.desc}</div>` : ""}</div>`;
         div.onclick = () => playVideo(v);
         latestEl.appendChild(div);
       });
@@ -181,7 +181,7 @@
       VIDEOS.filter(v => !v.vip && v.category === 'popular').forEach(v => {
         const div = document.createElement('div');
         div.className = 'list-row';
-        div.innerHTML = `<div class="list-thumb"><img src="${v.thumb}" alt="${v.title}"><span class="duration">${v.duration}</span></div><div class="list-body"><div class="list-title">${v.title}</div><div class="list-meta">🔥 ${v.views} views • Free HD Stream</div></div>`;
+        div.innerHTML = `<div class="list-thumb"><img src="${v.thumb}" alt="${v.title}"><span class="duration">${v.duration}</span></div><div class="list-body"><div class="list-title">${v.title}</div><div class="list-meta">🔥 ${v.views} views • Free HD Stream</div>${v.desc ? `<div style="font-size:11px;color:#fbbf24;margin-top:5px;line-height:1.35;background:rgba(245,158,11,0.12);padding:4px 7px;border-radius:6px;border:1px dashed #f59e0b;">${v.desc}</div>` : ""}</div>`;
         div.onclick = () => playVideo(v);
         popEl.appendChild(div);
       });
