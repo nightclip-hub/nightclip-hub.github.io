@@ -240,28 +240,69 @@
     <div class="grid" id="shortGrid"></div>
   </div>
 
-  <!-- 3. SHOPPING TAB -->
+  <!-- 3. SHOPPING TAB (Social Media Marketplace like Janomarket) -->
   <div id="view-shop" class="view">
-    <div class="sec-title"><span>🛍️ Seller & Buyer Online Shopping</span></div>
-    <div class="grid">
-      <div class="card">
-        <div class="thumb-wrap"><img src="https://files.catbox.moe/07exsk.jpg" /><span class="badge">VIP</span></div>
-        <div class="card-body">
-          <div class="card-title">VIP Access Bundle (6 Months)</div>
-          <div class="card-meta" style="color:var(--green);font-weight:800;">1,500 Birr</div>
-          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="openTab('me')">Buy Now</button>
-        </div>
+    <div style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border:1px solid #6366f1;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#fff;">🛍️ Social Media Market</div>
+        <div style="font-size:11px;color:#cbd5e1;">Buy & Sell Telegram, TikTok, IG, FB & YouTube</div>
       </div>
-      <div class="card">
-        <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" /><span class="badge">SHOP</span></div>
-        <div class="card-body">
-          <div class="card-title">Smart Watch — Online Delivery</div>
-          <div class="card-meta" style="color:var(--green);font-weight:800;">3,200 Birr</div>
-          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="window.open('https://t.me/Ssccuurr1','_blank')">Contact Seller</button>
+      <button onclick="openAuthModal()" id="shopAuthBtn" style="background:#10b981;color:#000;border:none;padding:7px 11px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">Register / Login</button>
+    </div>
+
+    <!-- Platform Filter Pills -->
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none;">
+      <button class="cat-pill active" onclick="filterMarket('all', this)">All</button>
+      <button class="cat-pill" onclick="filterMarket('Telegram', this)">Telegram</button>
+      <button class="cat-pill" onclick="filterMarket('TikTok', this)">TikTok</button>
+      <button class="cat-pill" onclick="filterMarket('Instagram', this)">Instagram</button>
+      <button class="cat-pill" onclick="filterMarket('Facebook', this)">Facebook</button>
+      <button class="cat-pill" onclick="filterMarket('YouTube', this)">YouTube</button>
+    </div>
+
+    <!-- Post Listing Button -->
+    <button class="btn-primary btn-gold" style="margin:0 0 12px 0;" onclick="openPostModal()">➕ Post Your Channel / Page For Sale</button>
+
+    <!-- Marketplace Listings Grid -->
+    <div id="marketGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+    <!-- Auth Modal (Email or Phone Registration) -->
+    <div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#141a29;border:1px solid #334155;border-radius:14px;padding:18px;width:100%;max-width:360px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:15px;font-weight:800;">👤 Register / Login</h3>
+          <button onclick="document.getElementById('authModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
         </div>
+        <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Register with Email or Phone Number to buy or sell accounts.</p>
+        <input type="text" id="regName" class="field" placeholder="Full Name or Shop Name" />
+        <input type="text" id="regContact" class="field" placeholder="Email or Phone (+251...)" />
+        <input type="password" id="regPass" class="field" placeholder="Password" />
+        <button class="btn-primary" style="background:#10b981;color:#000;" onclick="saveUser()">Continue & Save Account</button>
+        <button class="btn-primary" style="background:#334155;margin-top:6px;" onclick="logoutUser()">Log out</button>
       </div>
     </div>
-    <button class="btn-primary btn-gold" onclick="window.open('https://t.me/Ssccuurr1','_blank')">➕ List Your Product (Become a Seller)</button>
+
+    <!-- Post Account Modal -->
+    <div id="postModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#141a29;border:1px solid #f59e0b;border-radius:14px;padding:18px;width:100%;max-width:360px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:15px;font-weight:800;color:#fbbf24;">➕ Sell Social Media Account</h3>
+          <button onclick="document.getElementById('postModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <select id="pPlatform" class="field">
+          <option value="Telegram">Telegram Channel / Group</option>
+          <option value="TikTok">TikTok Account</option>
+          <option value="Instagram">Instagram Page</option>
+          <option value="Facebook">Facebook Page</option>
+          <option value="YouTube">YouTube Channel</option>
+        </select>
+        <input type="text" id="pTitle" class="field" placeholder="Title (e.g. 25K Active Comedy TikTok)" />
+        <input type="text" id="pFollowers" class="field" placeholder="Followers / Subscribers (e.g. 25K)" />
+        <input type="text" id="pPrice" class="field" placeholder="Price (e.g. 12,000 Birr or $100)" />
+        <input type="text" id="pLink" class="field" placeholder="Username / Link (e.g. @mychannel)" />
+        <button class="btn-primary btn-gold" onclick="addMarketListing()">Publish Listing</button>
+      </div>
+    </div>
   </div>
 
   <!-- 4. DOWNLOADS TAB -->
@@ -839,5 +880,96 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
 
     document.addEventListener('DOMContentLoaded', () => { applyFamilyMode(); renderHome(); });
   </script>
+
+  <script>
+    const defaultMarket = [
+      { platform: "Telegram", title: "Active Ethiopian News & Tech Channel", followers: "18.5K", price: "14,000 Birr", seller: "Verified Seller", link: "@Ssccuurr1" },
+      { platform: "TikTok", title: "Comedy & Viral Clips Account (Monetizable)", followers: "42K", price: "28,000 Birr", seller: "Addis Digital", link: "@Ssccuurr1" },
+      { platform: "Instagram", title: "Fashion & Lifestyle Theme Page", followers: "15K", price: "11,500 Birr", seller: "Habesh Market", link: "@Ssccuurr1" },
+      { platform: "Facebook", title: "Entertainment Page (High Reach)", followers: "65K", price: "35,000 Birr", seller: "Verified Seller", link: "@Ssccuurr1" },
+      { platform: "YouTube", title: "Monetized Music & Shorts Channel", followers: "5.2K", price: "45,000 Birr", seller: "Pro Seller", link: "@Ssccuurr1" }
+    ];
+    let currentPlatform = 'all';
+
+    function getListings() {
+      const saved = JSON.parse(localStorage.getItem('market_listings') || '[]');
+      return [...saved, ...defaultMarket];
+    }
+
+    function filterMarket(plat, el) {
+      currentPlatform = plat;
+      el.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderMarket();
+    }
+
+    function renderMarket() {
+      const grid = document.getElementById('marketGrid');
+      if (!grid) return;
+      const items = getListings().filter(i => currentPlatform === 'all' || i.platform === currentPlatform);
+      const colors = { Telegram: '#0ea5e9', TikTok: '#ec4899', Instagram: '#a855f7', Facebook: '#3b82f6', YouTube: '#ef4444' };
+      grid.innerHTML = items.map(i => `
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="background:${colors[i.platform] || '#10b981'};color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;">${i.platform}</span>
+            <span style="font-size:11px;color:#94a3b8;">👥 ${i.followers} Followers</span>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:#fff;">${i.title}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <div style="font-size:14px;font-weight:900;color:#10b981;">${i.price}</div>
+            <button onclick="window.open('https://t.me/Ssccuurr1','_blank')" style="background:#f59e0b;color:#000;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">Buy via Escrow</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateAuthBtn() {
+      const u = JSON.parse(localStorage.getItem('market_user') || 'null');
+      const btn = document.getElementById('shopAuthBtn');
+      if (btn) btn.textContent = u ? ('👤 ' + u.name.split(' ')[0]) : 'Register / Login';
+    }
+
+    function openAuthModal() { document.getElementById('authModal').style.display = 'flex'; }
+    function saveUser() {
+      const name = document.getElementById('regName').value.trim();
+      const contact = document.getElementById('regContact').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      if (!name || !contact || !pass) { alert('⚠️ Please fill Name, Email/Phone & Password.'); return; }
+      localStorage.setItem('market_user', JSON.stringify({ name, contact }));
+      document.getElementById('authModal').style.display = 'none';
+      updateAuthBtn();
+      alert('✅ Registered! Welcome ' + name);
+    }
+    function logoutUser() {
+      localStorage.removeItem('market_user');
+      document.getElementById('authModal').style.display = 'none';
+      updateAuthBtn();
+    }
+
+    function openPostModal() {
+      const u = JSON.parse(localStorage.getItem('market_user') || 'null');
+      if (!u) { alert('Please register with Email or Phone first to post a listing.'); openAuthModal(); return; }
+      document.getElementById('postModal').style.display = 'flex';
+    }
+
+    function addMarketListing() {
+      const platform = document.getElementById('pPlatform').value;
+      const title = document.getElementById('pTitle').value.trim();
+      const followers = document.getElementById('pFollowers').value.trim();
+      const price = document.getElementById('pPrice').value.trim();
+      const link = document.getElementById('pLink').value.trim();
+      if (!title || !followers || !price) { alert('⚠️ Please fill Title, Followers & Price.'); return; }
+      const saved = JSON.parse(localStorage.getItem('market_listings') || '[]');
+      const u = JSON.parse(localStorage.getItem('market_user') || '{}');
+      saved.unshift({ platform, title, followers, price, seller: u.name || 'Seller', link });
+      localStorage.setItem('market_listings', JSON.stringify(saved));
+      document.getElementById('postModal').style.display = 'none';
+      renderMarket();
+      alert('✅ Your listing is live in the Marketplace!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { updateAuthBtn(); renderMarket(); });
+  </script>
+
 </body>
 </html>
