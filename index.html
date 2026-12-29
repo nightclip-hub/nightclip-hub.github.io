@@ -892,7 +892,7 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
       const q = document.getElementById('searchInput').value.toLowerCase();
 
       if (currentCat === 'football') {
-        box.innerHTML = `<div class="sec-title"><span>⚽ Football Live Streams</span><span style="color:#ef4444;font-size:11px;">● LIVE</span></div>` +
+        box.innerHTML = `<div class="sec-title"><span>⚽ Football Live & Highlights</span><span style="color:#ef4444;font-size:11px;">● FREE FEED</span></div>` +
           LIVE_FOOTBALL.map(f => `
             <div class="live-card" onclick="playVideo('${f.embed}','${f.match}',false)">
               <div>
@@ -901,7 +901,10 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
               </div>
               <button class="watch-btn">WATCH</button>
             </div>
-          `).join('');
+          `).join('') +
+          `<div style="margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #243047;background:#141a29;">
+            <iframe src="https://www.scorebat.com/embed/videofeed/?token=empty" frameborder="0" width="100%" height="480" allowfullscreen allow="autoplay; fullscreen" style="display:block;border:none;"></iframe>
+          </div>`;
         return;
       }
 
