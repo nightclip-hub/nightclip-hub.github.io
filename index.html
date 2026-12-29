@@ -825,11 +825,7 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
       { title: "Midnight Desire (18+ Uncut)", year: "HD • Drama", poster: "https://files.catbox.moe/07exsk.jpg", embed: "https://streamtape.com/e/KyWaaLy6YMs0G49/" }
     ];
 
-    const LIVE_FOOTBALL = [
-      { match: "Arsenal vs Chelsea — Premier League", league: "Live HD Stream • Server 1", embed: "https://www.youtube.com/embed/jfKfPfyJRdk" },
-      { match: "Real Madrid vs Barcelona — La Liga", league: "Live HD Stream • Server 2", embed: "https://www.youtube.com/embed/5qap5aO4i9A" },
-      { match: "Man City vs Liverpool — EPL", league: "Highlights & Live Replay", embed: "https://www.youtube.com/embed/aqz-KE-bpKQ" }
-    ];
+    const LIVE_FOOTBALL = [];
 
     function applyFamilyMode() {
       const mBtn = document.getElementById('cat-midnight');
@@ -892,18 +888,13 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
       const q = document.getElementById('searchInput').value.toLowerCase();
 
       if (currentCat === 'football') {
-        box.innerHTML = `<div class="sec-title"><span>⚽ Football Live & Highlights</span><span style="color:#ef4444;font-size:11px;">● FREE FEED</span></div>` +
-          LIVE_FOOTBALL.map(f => `
-            <div class="live-card" onclick="playVideo('${f.embed}','${f.match}',false)">
-              <div>
-                <div class="live-teams">${f.match}</div>
-                <div class="live-sub">${f.league}</div>
-              </div>
-              <button class="watch-btn">WATCH</button>
-            </div>
-          `).join('') +
-          `<div style="margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid #243047;background:#141a29;">
-            <iframe src="https://www.scorebat.com/embed/videofeed/?token=empty" frameborder="0" width="100%" height="480" allowfullscreen allow="autoplay; fullscreen" style="display:block;border:none;"></iframe>
+        box.innerHTML = `
+          <div class="sec-title" style="margin-bottom:10px;">
+            <span>⚽ Live Scores & Real Highlights</span>
+            <span style="background:rgba(16,185,129,0.15);color:#10b981;font-size:10px;font-weight:800;padding:3px 8px;border-radius:12px;">● LIVE REAL FEED</span>
+          </div>
+          <div style="border-radius:14px;overflow:hidden;border:1px solid #243047;background:#ffffff;box-shadow:0 6px 20px rgba(0,0,0,0.4);">
+            <iframe src="https://www.scorebat.com/embed/videofeed/?token=empty" frameborder="0" width="100%" height="620" allowfullscreen allow="autoplay; fullscreen" style="display:block;border:none;"></iframe>
           </div>`;
         return;
       }
@@ -933,11 +924,6 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
 
       // Default Trending Home (Movies + Live Football + Short Clips)
       box.innerHTML = `
-        <div class="sec-title"><span>⚽ Live Football</span><span style="font-size:11px;color:var(--green);cursor:pointer;" onclick="setCat('football', document.querySelectorAll('.cat-pill')[1])">See All ›</span></div>
-        <div class="live-card" onclick="playVideo('${LIVE_FOOTBALL[0].embed}','${LIVE_FOOTBALL[0].match}',false)">
-          <div><div class="live-teams">${LIVE_FOOTBALL[0].match}</div><div class="live-sub">${LIVE_FOOTBALL[0].league}</div></div>
-          <button class="watch-btn">LIVE</button>
-        </div>
         <div class="sec-title"><span>🎬 Movie Rankings</span><span style="font-size:11px;color:var(--green);cursor:pointer;" onclick="setCat('movie', document.querySelectorAll('.cat-pill')[2])">All ›</span></div>
         <div class="grid-3">
           ${MOVIES.slice(0,3).map((m,i) => `
