@@ -3,113 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b0f19" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Habesh Hot — Super Web App</title>
   <style>
     :root {
       --bg: #0b0f19;
-      --card: #151c2c;
+      --surface: #141a29;
+      --card: #182032;
       --accent: #e11d48;
+      --green: #10b981;
       --gold: #f59e0b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: #243047;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 76px; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; overflow-x: hidden; }
 
-    /* Top Search Bar */
+    /* Top Bar */
     .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11,15,25,0.95); backdrop-filter: blur(10px);
-      display: flex; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11,15,25,0.96); backdrop-filter: blur(12px);
+      display: flex; align-items: center; gap: 8px;
       padding: 10px 12px; border-bottom: 1px solid var(--border);
     }
     .logo { font-weight: 900; font-size: 16px; color: #fff; white-space: nowrap; }
     .logo span { color: var(--accent); }
     .search-box {
       flex: 1; display: flex; align-items: center;
-      background: var(--card); border: 1px solid var(--border);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; padding: 6px 12px; gap: 6px;
     }
     .search-box input {
       width: 100%; background: transparent; border: none; outline: none;
-      color: #fff; font-size: 13px;
+      color: #fff; font-size: 12px;
     }
-    .upload-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: var(--card); border: 1px solid var(--border);
-      color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    .search-btn {
+      color: var(--green); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
-    /* Category Pills (Horizontal Scroll) */
+    /* Categories Strip */
     .cats {
-      display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px;
-      scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex; gap: 14px; overflow-x: auto; padding: 10px 14px;
+      scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: var(--bg);
     }
     .cats::-webkit-scrollbar { display: none; }
     .cat-pill {
-      padding: 6px 13px; border-radius: 16px; font-size: 12px; font-weight: 700;
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      white-space: nowrap; cursor: pointer;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; cursor: pointer; padding-bottom: 4px;
+      border-bottom: 2px solid transparent; transition: 0.2s;
     }
-    .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .cat-pill.midnight { border-color: var(--gold); color: var(--gold); }
-    .cat-pill.midnight.active { background: var(--gold); color: #000; }
+    .cat-pill.active { color: #fff; border-bottom-color: var(--green); }
+    .cat-pill.midnight { color: #fb7185; }
+    .cat-pill.midnight.active { color: #fb7185; border-bottom-color: #fb7185; }
 
     /* Player Box */
-    #player-box { display: none; margin: 12px; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border); }
-    #player-box iframe { width: 100%; height: 220px; border: none; display: block; }
-    .player-meta { padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    #player-box {
+      display: none; margin: 12px; border-radius: 12px; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
+    }
+    #player-box iframe { width: 100%; height: 225px; border: none; display: block; }
+    .player-meta {
+      padding: 10px 12px; display: flex; justify-content: space-between;
+      align-items: center; background: var(--surface);
+    }
     .player-title { font-size: 13px; font-weight: 700; }
 
-    /* Views */
-    .view { display: none; padding: 12px; }
-    .view.active { display: block; }
-    .sec-title { font-size: 15px; font-weight: 800; margin: 6px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    /* Promo Banner */
+    .premium-banner {
+      margin: 12px; padding: 12px 14px; border-radius: 12px;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24);
+      color: #0b0f19; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+    }
+    .premium-banner h4 { font-size: 14px; font-weight: 900; }
+    .premium-banner p { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .unlock-pill {
+      background: #fff; color: #b45309; font-weight: 800; font-size: 12px;
+      padding: 6px 14px; border-radius: 18px;
+    }
 
-    /* Grid */
+    /* Views */
+    .view { display: none; padding: 0 12px 14px; }
+    .view.active { display: block; }
+    .sec-title {
+      font-size: 15px; font-weight: 800; margin: 14px 0 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Grids */
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .card {
       background: var(--card); border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); cursor: pointer;
+      border: 1px solid var(--border); cursor: pointer; position: relative;
     }
     .thumb-wrap { position: relative; aspect-ratio: 16/10; background: #090d16; }
+    .thumb-wrap.poster { aspect-ratio: 2/3; }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .badge {
       position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 800;
-      padding: 2px 6px; border-radius: 4px; background: #10b981; color: #000;
+      padding: 2px 6px; border-radius: 4px; background: var(--green); color: #000;
     }
     .badge.vip { background: var(--gold); color: #000; }
+    .badge.live { background: #ef4444; color: #fff; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
     .dur {
       position: absolute; bottom: 5px; right: 5px; font-size: 10px;
-      background: rgba(0,0,0,0.8); color: #fff; padding: 1px 5px; border-radius: 4px;
+      background: rgba(0,0,0,0.82); color: #fff; padding: 1px 5px; border-radius: 4px;
+    }
+    .rank-num {
+      position: absolute; bottom: -2px; right: 6px; font-size: 30px; font-weight: 900;
+      color: rgba(255,255,255,0.85); text-shadow: 0 2px 8px #000;
     }
     .card-body { padding: 8px; }
-    .card-title { font-size: 12px; font-weight: 700; line-height: 1.3; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-title {
+      font-size: 12px; font-weight: 700; line-height: 1.3; margin-bottom: 3px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .card-meta { font-size: 10px; color: var(--muted); }
 
-    /* Shop Cards */
-    .shop-banner {
-      background: linear-gradient(135deg, #1e293b, #31102a);
-      border: 1px solid var(--accent); border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    /* Live Match Row */
+    .live-card {
+      background: var(--surface); border: 1px solid #ef4444; border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between;
+      align-items: center; cursor: pointer;
     }
-    .price-tag { color: #10b981; font-weight: 800; font-size: 14px; margin: 4px 0; }
+    .live-teams { font-size: 13px; font-weight: 800; }
+    .live-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .watch-btn {
+      background: #ef4444; color: #fff; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 11px; font-weight: 800;
+    }
 
-    /* Profile / Premium Box */
-    .premium-card {
-      background: linear-gradient(135deg, #1f1708, #2b1d07);
-      border: 1px solid var(--gold); border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    /* Settings & Profile List */
+    .list-group {
+      background: var(--surface); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 12px;
     }
-    .coin-box {
-      background: var(--card); border: 1px dashed var(--gold);
-      border-radius: 12px; padding: 14px; margin-top: 12px;
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer;
     }
+    .list-row:last-child { border-bottom: none; }
+    .toggle {
+      width: 42px; height: 22px; background: #334155; border-radius: 20px;
+      position: relative; transition: 0.2s;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .toggle.on { background: var(--green); }
+    .toggle.on::after { left: 23px; }
+
+    /* Payment & Coin */
     .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .pay-btn {
       padding: 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer;
+      background: #0b0f19; color: #fff; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .field {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b0f19; color: #fff; margin-top: 8px; font-size: 13px;
     }
     .btn-primary {
       width: 100%; padding: 11px; border: none; border-radius: 10px;
@@ -117,31 +175,18 @@
     }
     .btn-gold { background: var(--gold); color: #000; }
 
-    /* Bottom Navigation Bar (App Style) */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
       background: rgba(11,15,25,0.98); border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center;
-      padding: 8px 4px 10px;
+      display: flex; justify-content: space-around; align-items: center; padding: 8px 4px 10px;
     }
     .nav-item {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; flex: 1;
     }
-    .nav-item span.icon { font-size: 18px; }
-    .nav-item.active { color: var(--accent); }
-    .nav-item.shop-highlight span.icon {
-      background: var(--accent); color: #fff; width: 34px; height: 34px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      margin-top: -12px; box-shadow: 0 4px 12px rgba(225,29,72,0.5);
-    }
-
-    /* Empty State */
-    .empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; }
-    input.field {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0b0f19; color: #fff; margin-top: 8px; font-size: 13px;
-    }
+    .nav-item span.icon { font-size: 19px; }
+    .nav-item.active { color: var(--green); }
   </style>
 </head>
 <body>
@@ -151,140 +196,511 @@
     <div class="logo">Habesh<span>Hot</span></div>
     <div class="search-box">
       <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="Search videos, movies, shops..." oninput="filterHome()" />
+      <input type="text" id="searchInput" placeholder="Search movies, football, midnight..." oninput="renderHome()" />
+      <span class="search-btn" onclick="renderHome()">Search</span>
     </div>
-    <button class="upload-btn" onclick="openTab('me')" title="Premium / Upload">⬆</button>
   </div>
 
-  <!-- Horizontal Categories (from your sketch) -->
+  <!-- Category Strip (from your screenshots) -->
   <div class="cats" id="catsBar">
-    <div class="cat-pill active" onclick="setCat('all', this)">🔥 Trending</div>
-    <div class="cat-pill" onclick="setCat('football', this)">⚽ Football</div>
+    <div class="cat-pill active" onclick="setCat('trending', this)">Trending</div>
+    <div class="cat-pill" onclick="setCat('football', this)">⚽ Football Live</div>
     <div class="cat-pill" onclick="setCat('movie', this)">🎬 Movie</div>
     <div class="cat-pill" onclick="setCat('tv', this)">📺 TV</div>
-    <div class="cat-pill midnight" onclick="setCat('midnight', this)">🌙 Midnight TV (18+)</div>
-    <div class="cat-pill" onclick="setCat('anime', this)">🎌 Anime</div>
-    <div class="cat-pill" onclick="setCat('short', this)">⚡ Short TV</div>
-    <div class="cat-pill" onclick="setCat('music', this)">🎵 Music</div>
-    <div class="cat-pill" onclick="setCat('game', this)">🎮 Game</div>
-    <div class="cat-pill" onclick="setCat('fight', this)">🥊 Fight Zone</div>
+    <div class="cat-pill midnight" id="cat-midnight" onclick="setCat('midnight', this)">Midnight 🔞</div>
+    <div class="cat-pill" onclick="setCat('anime', this)">Anime</div>
   </div>
 
-  <!-- Video Player -->
+  <!-- Player -->
   <div id="player-box">
     <iframe id="player-frame" src="" allowfullscreen></iframe>
     <div class="player-meta">
       <div class="player-title" id="player-title">Now Playing</div>
-      <button onclick="document.getElementById('player-box').style.display='none';document.getElementById('player-frame').src='';" style="background:var(--border);border:none;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px;">Close ✕</button>
+      <button onclick="closePlayer()" style="background:var(--border);border:none;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px;">Close ✕</button>
     </div>
+  </div>
+
+  <!-- Unlock Premium Banner -->
+  <div class="premium-banner" id="topBanner" onclick="openTab('me')">
+    <div>
+      <h4>👑 Unlock Premium Benefits</h4>
+      <p>No ads • HD • Fast Server • Midnight 18+</p>
+    </div>
+    <div class="unlock-pill">Unlock</div>
   </div>
 
   <!-- 1. HOME TAB -->
   <div id="view-home" class="view active">
-    <div class="sec-title">
-      <span id="homeTitle">🔥 Trending Now</span>
-      <span style="font-size:11px;color:var(--gold);cursor:pointer;" onclick="openTab('me')">No Ads? Go VIP 👑</span>
-    </div>
-    <div class="grid" id="homeGrid"></div>
+    <div id="homeContent"></div>
   </div>
 
   <!-- 2. SHORT TV TAB -->
   <div id="view-short" class="view">
-    <div class="sec-title"><span>⚡ Short TV (Vertical Clips)</span></div>
+    <div class="sec-title"><span>⚡ ShortTV — Latest & Hottest</span></div>
     <div class="grid" id="shortGrid"></div>
   </div>
 
-  <!-- 3. SHOPPING TAB (Seller & Buyer Online Shopping) -->
+  <!-- 3. SHOPPING TAB -->
   <div id="view-shop" class="view">
-    <div class="shop-banner">
-      <h3 style="font-size:16px;margin-bottom:4px;">🛍️ Seller & Buyer Online Shopping</h3>
-      <p style="font-size:12px;color:var(--muted);">Buy & sell directly with Birr, USDT or Zenoubit Coin.</p>
-    </div>
+    <div class="sec-title"><span>🛍️ Seller & Buyer Online Shopping</span></div>
     <div class="grid">
       <div class="card">
-        <div class="thumb-wrap"><img src="https://files.catbox.moe/07exsk.jpg" /><span class="badge">SELLER</span></div>
+        <div class="thumb-wrap"><img src="https://files.catbox.moe/07exsk.jpg" /><span class="badge">VIP</span></div>
         <div class="card-body">
-          <div class="card-title">VIP Digital Access Bundle (6M)</div>
-          <div class="price-tag">1,500 Birr</div>
-          <button class="btn-primary" style="padding:7px;font-size:11px;" onclick="openTab('me')">Buy Now</button>
+          <div class="card-title">VIP Access Bundle (6 Months)</div>
+          <div class="card-meta" style="color:var(--green);font-weight:800;">1,500 Birr</div>
+          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="openTab('me')">Buy Now</button>
         </div>
       </div>
       <div class="card">
         <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" /><span class="badge">SHOP</span></div>
         <div class="card-body">
-          <div class="card-title">Smart Watch — Fast Delivery</div>
-          <div class="price-tag">3,200 Birr</div>
-          <button class="btn-primary" style="padding:7px;font-size:11px;" onclick="window.open('https://t.me/Ssccuurr1','_blank')">Contact Seller</button>
+          <div class="card-title">Smart Watch — Online Delivery</div>
+          <div class="card-meta" style="color:var(--green);font-weight:800;">3,200 Birr</div>
+          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="window.open('https://t.me/Ssccuurr1','_blank')">Contact Seller</button>
         </div>
       </div>
     </div>
-    <button class="btn-primary btn-gold" style="margin-top:16px;" onclick="window.open('https://t.me/Ssccuurr1','_blank')">➕ Become a Seller (List Your Product)</button>
+    <button class="btn-primary btn-gold" onclick="window.open('https://t.me/Ssccuurr1','_blank')">➕ List Your Product (Become a Seller)</button>
   </div>
 
   <!-- 4. DOWNLOADS TAB -->
   <div id="view-downloads" class="view">
-    <div class="sec-title"><span>📥 My Downloads</span></div>
-    <div class="empty">
-      <div style="font-size:36px;margin-bottom:8px;">📥</div>
-      <p>No offline downloads yet.</p>
-      <p style="margin-top:6px;font-size:11px;">Tap any video and unlock <b>Premium (No Ads & Fast Server)</b> to save videos offline.</p>
-      <button class="btn-primary btn-gold" style="max-width:220px;margin:14px auto 0;" onclick="openTab('me')">Unlock Premium</button>
+    <div class="sec-title"><span>📥 Downloads</span><span style="font-size:11px;color:var(--gold);">Speed Up ⚡</span></div>
+    <div class="list-group">
+      <div class="list-row" onclick="openTab('me')"><span>🎬 Offline HD Movies</span><span style="color:var(--gold);">Premium 🔒</span></div>
+      <div class="list-row" onclick="openTab('me')"><span>🌙 Midnight Clips Saved</span><span style="color:var(--muted);">0 Files</span></div>
+      <div class="list-row" onclick="openTab('me')"><span>⬇️ Background Download</span><span style="color:var(--green);">Enabled</span></div>
     </div>
   </div>
 
-  <!-- 5. ME / PREMIUM & ZENOUBIT COIN TAB (from Page 2 sketch) -->
+  <!-- 5. ME & SETTINGS TAB -->
   <div id="view-me" class="view">
-    <div class="premium-card">
-      <h3 style="font-size:17px;color:var(--gold);margin-bottom:4px;">👑 Premium Membership</h3>
-      <p style="font-size:12px;color:#e2e8f0;">✅ No Ads &nbsp;•&nbsp; ✅ Fast Server &nbsp;•&nbsp; ✅ Full HD Midnight TV</p>
-      
-      <input type="text" id="vipCodeInput" class="field" placeholder="Enter VIP Code (e.g. HABESHVIP)" />
-      <button class="btn-primary btn-gold" onclick="unlockVip()">Unlock VIP Access</button>
+    <div class="sec-title"><span>👤 My Profile & VIP</span></div>
+    <div class="list-group" style="padding:14px;">
+      <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:6px;">👑 Unlock Premium (No Ads & Fast Server)</div>
+      <input type="text" id="vipCodeInput" class="field" placeholder="Enter VIP Code (HABESH6M / HABESH1Y / HABESHVIP)" />
+      <button class="btn-primary btn-gold" onclick="unlockVip()">Activate VIP Access</button>
 
-      <div style="font-size:12px;font-weight:700;margin-top:14px;color:var(--gold);">Payment Methods:</div>
+      <div style="font-size:12px;font-weight:700;margin-top:14px;color:var(--muted);">Payment Methods:</div>
       <div class="pay-grid">
-        <div class="pay-btn" onclick="alert('BTC Payment: Contact @Ssccuurr1')">₿ BTC</div>
-        <div class="pay-btn" onclick="alert('USDT TRC20:\nTScdshDa6Hqha9dRs6pHzme5ViMaboTbbi')">💵 USDT (TRC20)</div>
-        <div class="pay-btn" onclick="alert('Birr (CBE / M-Pesa): Contact @Ssccuurr1\n6M: 1,500 Birr | 1Y: 2,990 Birr | Lifetime: 5,990 Birr')">🇪🇹 Birr (CBE/M-Pesa)</div>
-        <div class="pay-btn" onclick="alert('Credit / Visa Card: Contact @Ssccuurr1')">💳 Visa / Credit Card</div>
+        <div class="pay-btn" onclick="alert('USDT (TRC20) Address:\nTScdshDa6Hqha9dRs6pHzme5ViMaboTbbi\n\nSend screenshot to @Ssccuurr1')">💵 USDT (TRC20)</div>
+        <div class="pay-btn" onclick="alert('Birr (CBE / M-Pesa):\n6M: 1,500 Birr\n1Y: 2,990 Birr\nLifetime: 5,990 Birr\nContact @Ssccuurr1')">🇪🇹 Birr (CBE/M-Pesa)</div>
+        <div class="pay-btn" onclick="alert('BTC Payment: Contact @Ssccuurr1 for BTC wallet address.')">₿ BTC</div>
+        <div class="pay-btn" onclick="alert('Visa / Credit Card: Contact @Ssccuurr1')">💳 Visa / Card</div>
       </div>
     </div>
 
-    <!-- Zenoubit Coin Section (from Page 2 sketch) -->
-    <div class="coin-box">
-      <h3 style="font-size:15px;color:#fff;margin-bottom:4px;">🪙 Buy Zenoubit Coin</h3>
-      <p style="font-size:12px;color:var(--muted);">Min Buy: <b style="color:#10b981;">5 USDT</b> &nbsp;|&nbsp; Max Buy: <b style="color:var(--gold);">5,000 USDT</b></p>
-      <input type="number" id="coinAmount" class="field" min="5" max="5000" placeholder="Enter amount in USDT (5 - 5000)" />
-      <button class="btn-primary" onclick="buyZenoubit()">Buy Zenoubit Coin</button>
+    <!-- Zenoubit Coin -->
+    <div class="list-group" style="padding:14px;border-color:var(--gold);">
+      <div style="font-size:14px;font-weight:800;">🪙 Buy Zenoubit Coin</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;">Min: <b style="color:var(--green);">5 USDT</b> • Max: <b style="color:var(--gold);">5,000 USDT</b></div>
+      <input type="number" id="coinAmount" class="field" min="5" max="5000" placeholder="Enter USDT amount (5 - 5000)" />
+      <button class="btn-primary" onclick="buyZenoubit()">Order Zenoubit Coin</button>
     </div>
 
-    <div style="margin-top:14px;text-align:center;">
-      <a href="https://t.me/Ssccuurr1" target="_blank" style="color:var(--gold);font-size:13px;font-weight:700;text-decoration:none;">💬 Support & Verification: @Ssccuurr1</a>
+    <!-- Settings (from your Settings screenshot) -->
+    <div class="sec-title"><span>⚙️ Settings</span></div>
+    <div class="list-group">
+      <div class="list-row" onclick="toggleFamilyMode()">
+        <div>
+          <div style="font-weight:700;">Family Mode</div>
+          <div style="font-size:10px;color:var(--muted);">Hide Midnight 18+ mature videos</div>
+        </div>
+        <div class="toggle" id="familyToggle"></div>
+      </div>
+      <div class="list-row"><span>Auto activate Miniplayer</span><div class="toggle on"></div></div>
+      <div class="list-row" onclick="window.open('https://t.me/Ssccuurr1','_blank')"><span>Support & Feedback</span><span style="color:var(--green);">@Ssccuurr1 ›</span></div>
     </div>
   </div>
 
-  <!-- Bottom App Navigation (from Page 1 sketch) -->
+  <!-- Bottom App Navigation -->
   <div class="bottom-nav">
-    <div class="nav-item active" onclick="openTab('home')" id="nav-home">
-      <span class="icon">🏠</span><span>Home</span>
-    </div>
-    <div class="nav-item" onclick="openTab('short')" id="nav-short">
-      <span class="icon">🎬</span><span>Short TV</span>
-    </div>
-    <div class="nav-item shop-highlight" onclick="openTab('shop')" id="nav-shop">
-      <span class="icon">🛍️</span><span>Shoping</span>
-    </div>
-    <div class="nav-item" onclick="openTab('downloads')" id="nav-downloads">
-      <span class="icon">⬇️</span><span>Downloads</span>
-    </div>
-    <div class="nav-item" onclick="openTab('me')" id="nav-me">
-      <span class="icon">👤</span><span>ME</span>
-    </div>
+    <div class="nav-item active" onclick="openTab('home')" id="nav-home"><span class="icon">🏠</span><span>Home</span></div>
+    <div class="nav-item" onclick="openTab('short')" id="nav-short"><span class="icon">🎬</span><span>ShortTV</span></div>
+    <div class="nav-item" onclick="openTab('shop')" id="nav-shop"><span class="icon">🛍️</span><span>Shoping</span></div>
+    <div class="nav-item" onclick="openTab('downloads')" id="nav-downloads"><span class="icon">⬇️</span><span>Downloads</span></div>
+    <div class="nav-item" onclick="openTab('me')" id="nav-me"><span class="icon">👤</span><span>Me</span></div>
   </div>
 
   <script src="videos.js"></script>
   <script>
-    let currentCat = 'all';
+    let currentCat = 'trending';
+    let familyMode = localStorage.getItem('family_mode') === 'true';
+
+    const MOVIES = [
+      { title: "The Odyssey (2026) — Action", year: "2026 • Action", poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500", embed: "https://www.youtube.com/embed/ScMzIvxBSi4" },
+      { title: "World War Z — Full Movie", year: "HD • Sci-Fi", poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500", embed: "https://www.youtube.com/embed/Md6Dvxdr0AQ" },
+      { title: "Shadow Force — Thriller", year: "HD • Action", poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500", embed: "https://www.youtube.com/embed/aqz-KE-bpKQ" },
+      { title: "Love in Disguise — Drama", year: "HD • Romance", poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500", embed: "https://www.youtube.com/embed/LXb3EKWsInQ" },
+      { title: "The Uprising — War", year: "HD • Action", poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500", embed: "https://www.youtube.com/embed/YE7VzlLtp-4" },
+      { title: "Midnight Desire (18+ Uncut)", year: "HD • Drama", poster: "https://files.catbox.moe/07exsk.jpg", embed: "
+
+cd ~/velvet-stream && cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Habesh Hot — Super Web App</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #141a29;
+      --card: #182032;
+      --accent: #e11d48;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #243047;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; overflow-x: hidden; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11,15,25,0.96); backdrop-filter: blur(12px);
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 900; font-size: 16px; color: #fff; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .search-box {
+      flex: 1; display: flex; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 6px 12px; gap: 6px;
+    }
+    .search-box input {
+      width: 100%; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 12px;
+    }
+    .search-btn {
+      color: var(--green); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Categories Strip */
+    .cats {
+      display: flex; gap: 14px; overflow-x: auto; padding: 10px 14px;
+      scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: var(--bg);
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; cursor: pointer; padding-bottom: 4px;
+      border-bottom: 2px solid transparent; transition: 0.2s;
+    }
+    .cat-pill.active { color: #fff; border-bottom-color: var(--green); }
+    .cat-pill.midnight { color: #fb7185; }
+    .cat-pill.midnight.active { color: #fb7185; border-bottom-color: #fb7185; }
+
+    /* Player Box */
+    #player-box {
+      display: none; margin: 12px; border-radius: 12px; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
+    }
+    #player-box iframe { width: 100%; height: 225px; border: none; display: block; }
+    .player-meta {
+      padding: 10px 12px; display: flex; justify-content: space-between;
+      align-items: center; background: var(--surface);
+    }
+    .player-title { font-size: 13px; font-weight: 700; }
+
+    /* Promo Banner */
+    .premium-banner {
+      margin: 12px; padding: 12px 14px; border-radius: 12px;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fbbf24);
+      color: #0b0f19; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+    }
+    .premium-banner h4 { font-size: 14px; font-weight: 900; }
+    .premium-banner p { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .unlock-pill {
+      background: #fff; color: #b45309; font-weight: 800; font-size: 12px;
+      padding: 6px 14px; border-radius: 18px;
+    }
+
+    /* Views */
+    .view { display: none; padding: 0 12px 14px; }
+    .view.active { display: block; }
+    .sec-title {
+      font-size: 15px; font-weight: 800; margin: 14px 0 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Grids */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .card {
+      background: var(--card); border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); cursor: pointer; position: relative;
+    }
+    .thumb-wrap { position: relative; aspect-ratio: 16/10; background: #090d16; }
+    .thumb-wrap.poster { aspect-ratio: 2/3; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px; background: var(--green); color: #000;
+    }
+    .badge.vip { background: var(--gold); color: #000; }
+    .badge.live { background: #ef4444; color: #fff; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .dur {
+      position: absolute; bottom: 5px; right: 5px; font-size: 10px;
+      background: rgba(0,0,0,0.82); color: #fff; padding: 1px 5px; border-radius: 4px;
+    }
+    .rank-num {
+      position: absolute; bottom: -2px; right: 6px; font-size: 30px; font-weight: 900;
+      color: rgba(255,255,255,0.85); text-shadow: 0 2px 8px #000;
+    }
+    .card-body { padding: 8px; }
+    .card-title {
+      font-size: 12px; font-weight: 700; line-height: 1.3; margin-bottom: 3px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta { font-size: 10px; color: var(--muted); }
+
+    /* Live Match Row */
+    .live-card {
+      background: var(--surface); border: 1px solid #ef4444; border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between;
+      align-items: center; cursor: pointer;
+    }
+    .live-teams { font-size: 13px; font-weight: 800; }
+    .live-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .watch-btn {
+      background: #ef4444; color: #fff; border: none; padding: 7px 12px;
+      border-radius: 8px; font-size: 11px; font-weight: 800;
+    }
+
+    /* Settings & Profile List */
+    .list-group {
+      background: var(--surface); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .toggle {
+      width: 42px; height: 22px; background: #334155; border-radius: 20px;
+      position: relative; transition: 0.2s;
+    }
+    .toggle::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .toggle.on { background: var(--green); }
+    .toggle.on::after { left: 23px; }
+
+    /* Payment & Coin */
+    .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .pay-btn {
+      padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b0f19; color: #fff; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .field {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b0f19; color: #fff; margin-top: 8px; font-size: 13px;
+    }
+    .btn-primary {
+      width: 100%; padding: 11px; border: none; border-radius: 10px;
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 10px;
+    }
+    .btn-gold { background: var(--gold); color: #000; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(11,15,25,0.98); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; padding: 8px 4px 10px;
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; flex: 1;
+    }
+    .nav-item span.icon { font-size: 19px; }
+    .nav-item.active { color: var(--green); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="logo">Habesh<span>Hot</span></div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search movies, football, midnight..." oninput="renderHome()" />
+      <span class="search-btn" onclick="renderHome()">Search</span>
+    </div>
+  </div>
+
+  <!-- Category Strip (from your screenshots) -->
+  <div class="cats" id="catsBar">
+    <div class="cat-pill active" onclick="setCat('trending', this)">Trending</div>
+    <div class="cat-pill" onclick="setCat('football', this)">⚽ Football Live</div>
+    <div class="cat-pill" onclick="setCat('movie', this)">🎬 Movie</div>
+    <div class="cat-pill" onclick="setCat('tv', this)">📺 TV</div>
+    <div class="cat-pill midnight" id="cat-midnight" onclick="setCat('midnight', this)">Midnight 🔞</div>
+    <div class="cat-pill" onclick="setCat('anime', this)">Anime</div>
+  </div>
+
+  <!-- Player -->
+  <div id="player-box">
+    <iframe id="player-frame" src="" allowfullscreen></iframe>
+    <div class="player-meta">
+      <div class="player-title" id="player-title">Now Playing</div>
+      <button onclick="closePlayer()" style="background:var(--border);border:none;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px;">Close ✕</button>
+    </div>
+  </div>
+
+  <!-- Unlock Premium Banner -->
+  <div class="premium-banner" id="topBanner" onclick="openTab('me')">
+    <div>
+      <h4>👑 Unlock Premium Benefits</h4>
+      <p>No ads • HD • Fast Server • Midnight 18+</p>
+    </div>
+    <div class="unlock-pill">Unlock</div>
+  </div>
+
+  <!-- 1. HOME TAB -->
+  <div id="view-home" class="view active">
+    <div id="homeContent"></div>
+  </div>
+
+  <!-- 2. SHORT TV TAB -->
+  <div id="view-short" class="view">
+    <div class="sec-title"><span>⚡ ShortTV — Latest & Hottest</span></div>
+    <div class="grid" id="shortGrid"></div>
+  </div>
+
+  <!-- 3. SHOPPING TAB -->
+  <div id="view-shop" class="view">
+    <div class="sec-title"><span>🛍️ Seller & Buyer Online Shopping</span></div>
+    <div class="grid">
+      <div class="card">
+        <div class="thumb-wrap"><img src="https://files.catbox.moe/07exsk.jpg" /><span class="badge">VIP</span></div>
+        <div class="card-body">
+          <div class="card-title">VIP Access Bundle (6 Months)</div>
+          <div class="card-meta" style="color:var(--green);font-weight:800;">1,500 Birr</div>
+          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="openTab('me')">Buy Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb-wrap"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" /><span class="badge">SHOP</span></div>
+        <div class="card-body">
+          <div class="card-title">Smart Watch — Online Delivery</div>
+          <div class="card-meta" style="color:var(--green);font-weight:800;">3,200 Birr</div>
+          <button class="btn-primary" style="padding:6px;font-size:11px;" onclick="window.open('https://t.me/Ssccuurr1','_blank')">Contact Seller</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary btn-gold" onclick="window.open('https://t.me/Ssccuurr1','_blank')">➕ List Your Product (Become a Seller)</button>
+  </div>
+
+  <!-- 4. DOWNLOADS TAB -->
+  <div id="view-downloads" class="view">
+    <div class="sec-title"><span>📥 Downloads</span><span style="font-size:11px;color:var(--gold);">Speed Up ⚡</span></div>
+    <div class="list-group">
+      <div class="list-row" onclick="openTab('me')"><span>🎬 Offline HD Movies</span><span style="color:var(--gold);">Premium 🔒</span></div>
+      <div class="list-row" onclick="openTab('me')"><span>🌙 Midnight Clips Saved</span><span style="color:var(--muted);">0 Files</span></div>
+      <div class="list-row" onclick="openTab('me')"><span>⬇️ Background Download</span><span style="color:var(--green);">Enabled</span></div>
+    </div>
+  </div>
+
+  <!-- 5. ME & SETTINGS TAB -->
+  <div id="view-me" class="view">
+    <div class="sec-title"><span>👤 My Profile & VIP</span></div>
+    <div class="list-group" style="padding:14px;">
+      <div style="font-size:14px;font-weight:800;color:var(--gold);margin-bottom:6px;">👑 Unlock Premium (No Ads & Fast Server)</div>
+      <input type="text" id="vipCodeInput" class="field" placeholder="Enter VIP Code (HABESH6M / HABESH1Y / HABESHVIP)" />
+      <button class="btn-primary btn-gold" onclick="unlockVip()">Activate VIP Access</button>
+
+      <div style="font-size:12px;font-weight:700;margin-top:14px;color:var(--muted);">Payment Methods:</div>
+      <div class="pay-grid">
+        <div class="pay-btn" onclick="alert('USDT (TRC20) Address:\nTScdshDa6Hqha9dRs6pHzme5ViMaboTbbi\n\nSend screenshot to @Ssccuurr1')">💵 USDT (TRC20)</div>
+        <div class="pay-btn" onclick="alert('Birr (CBE / M-Pesa):\n6M: 1,500 Birr\n1Y: 2,990 Birr\nLifetime: 5,990 Birr\nContact @Ssccuurr1')">🇪🇹 Birr (CBE/M-Pesa)</div>
+        <div class="pay-btn" onclick="alert('BTC Payment: Contact @Ssccuurr1 for BTC wallet address.')">₿ BTC</div>
+        <div class="pay-btn" onclick="alert('Visa / Credit Card: Contact @Ssccuurr1')">💳 Visa / Card</div>
+      </div>
+    </div>
+
+    <!-- Zenoubit Coin -->
+    <div class="list-group" style="padding:14px;border-color:var(--gold);">
+      <div style="font-size:14px;font-weight:800;">🪙 Buy Zenoubit Coin</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;">Min: <b style="color:var(--green);">5 USDT</b> • Max: <b style="color:var(--gold);">5,000 USDT</b></div>
+      <input type="number" id="coinAmount" class="field" min="5" max="5000" placeholder="Enter USDT amount (5 - 5000)" />
+      <button class="btn-primary" onclick="buyZenoubit()">Order Zenoubit Coin</button>
+    </div>
+
+    <!-- Settings (from your Settings screenshot) -->
+    <div class="sec-title"><span>⚙️ Settings</span></div>
+    <div class="list-group">
+      <div class="list-row" onclick="toggleFamilyMode()">
+        <div>
+          <div style="font-weight:700;">Family Mode</div>
+          <div style="font-size:10px;color:var(--muted);">Hide Midnight 18+ mature videos</div>
+        </div>
+        <div class="toggle" id="familyToggle"></div>
+      </div>
+      <div class="list-row"><span>Auto activate Miniplayer</span><div class="toggle on"></div></div>
+      <div class="list-row" onclick="window.open('https://t.me/Ssccuurr1','_blank')"><span>Support & Feedback</span><span style="color:var(--green);">@Ssccuurr1 ›</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom App Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="openTab('home')" id="nav-home"><span class="icon">🏠</span><span>Home</span></div>
+    <div class="nav-item" onclick="openTab('short')" id="nav-short"><span class="icon">🎬</span><span>ShortTV</span></div>
+    <div class="nav-item" onclick="openTab('shop')" id="nav-shop"><span class="icon">🛍️</span><span>Shoping</span></div>
+    <div class="nav-item" onclick="openTab('downloads')" id="nav-downloads"><span class="icon">⬇️</span><span>Downloads</span></div>
+    <div class="nav-item" onclick="openTab('me')" id="nav-me"><span class="icon">👤</span><span>Me</span></div>
+  </div>
+
+  <script src="videos.js"></script>
+  <script>
+    let currentCat = 'trending';
+    let familyMode = localStorage.getItem('family_mode') === 'true';
+
+    const MOVIES = [
+      { title: "The Odyssey (2026) — Action", year: "2026 • Action", poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500", embed: "https://www.youtube.com/embed/ScMzIvxBSi4" },
+      { title: "World War Z — Full Movie", year: "HD • Sci-Fi", poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500", embed: "https://www.youtube.com/embed/Md6Dvxdr0AQ" },
+      { title: "Shadow Force — Thriller", year: "HD • Action", poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500", embed: "https://www.youtube.com/embed/aqz-KE-bpKQ" },
+      { title: "Love in Disguise — Drama", year: "HD • Romance", poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500", embed: "https://www.youtube.com/embed/LXb3EKWsInQ" },
+      { title: "The Uprising — War", year: "HD • Action", poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500", embed: "https://www.youtube.com/embed/YE7VzlLtp-4" },
+      { title: "Midnight Desire (18+ Uncut)", year: "HD • Drama", poster: "https://files.catbox.moe/07exsk.jpg", embed: "https://streamtape.com/e/KyWaaLy6YMs0G49/" }
+    ];
+
+    const LIVE_FOOTBALL = [
+      { match: "Arsenal vs Chelsea — Premier League", league: "Live HD Stream • Server 1", embed: "https://www.youtube.com/embed/jfKfPfyJRdk" },
+      { match: "Real Madrid vs Barcelona — La Liga", league: "Live HD Stream • Server 2", embed: "https://www.youtube.com/embed/5qap5aO4i9A" },
+      { match: "Man City vs Liverpool — EPL", league: "Highlights & Live Replay", embed: "https://www.youtube.com/embed/aqz-KE-bpKQ" }
+    ];
+
+    function applyFamilyMode() {
+      const mBtn = document.getElementById('cat-midnight');
+      const tog = document.getElementById('familyToggle');
+      if (familyMode) {
+        mBtn.style.display = 'none';
+        tog.classList.add('on');
+        if (currentCat === 'midnight') currentCat = 'trending';
+      } else {
+        mBtn.style.display = 'inline-block';
+        tog.classList.remove('on');
+      }
+    }
+
+    function toggleFamilyMode() {
+      familyMode = !familyMode;
+      localStorage.setItem('family_mode', familyMode);
+      applyFamilyMode();
+      renderHome();
+    }
 
     function openTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -292,6 +708,7 @@
       document.getElementById('view-' + tab).classList.add('active');
       document.getElementById('nav-' + tab).classList.add('active');
       document.getElementById('catsBar').style.display = (tab === 'home') ? 'flex' : 'none';
+      document.getElementById('topBanner').style.display = (tab === 'home' || tab === 'short') ? 'flex' : 'none';
       if (tab === 'short') renderShort();
       window.scrollTo(0, 0);
     }
@@ -300,64 +717,103 @@
       currentCat = cat;
       document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
       el.classList.add('active');
-      const labels = {
-        all: '🔥 Trending Now', football: '⚽ Football Highlights', movie: '🎬 Full Movies',
-        tv: '📺 Live TV', midnight: '🌙 Midnight TV (18+ Exclusive)', anime: '🎌 Anime Zone',
-        short: '⚡ Short TV', music: '🎵 Music', game: '🎮 Gaming', fight: '🥊 Fight Zone'
-      };
-      document.getElementById('homeTitle').textContent = labels[cat] || '🔥 Trending';
-      filterHome();
+      renderHome();
     }
 
     function playVideo(url, title, isVip) {
       if (isVip && localStorage.getItem('habesh_vip') !== 'true') {
-        alert('👑 This video is for VIP / Premium Members Only! Unlock in ME tab.');
+        alert('👑 VIP / Premium Only! Unlock access in Me tab.');
         openTab('me');
         return;
       }
-      const box = document.getElementById('player-box');
-      const frame = document.getElementById('player-frame');
       document.getElementById('player-title').textContent = title;
-      frame.src = url;
+      document.getElementById('player-frame').src = url;
+      const box = document.getElementById('player-box');
       box.style.display = 'block';
       box.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function filterHome() {
+    function closePlayer() {
+      document.getElementById('player-box').style.display = 'none';
+      document.getElementById('player-frame').src = '';
+    }
+
+    function renderHome() {
+      const box = document.getElementById('homeContent');
       const q = document.getElementById('searchInput').value.toLowerCase();
-      const grid = document.getElementById('homeGrid');
-      const list = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).filter(v => {
-        const matchQ = v.title.toLowerCase().includes(q);
-        if (currentCat === 'midnight') return matchQ && v.vip;
-        return matchQ;
-      });
-      grid.innerHTML = list.map(v => `
-        <div class="card" onclick="playVideo('${v.embed}','${v.title.replace(/'/g,"")}',${v.vip})">
-          <div class="thumb-wrap">
-            <img src="${v.thumb}" loading="lazy" />
-            <span class="badge ${v.vip ? 'vip' : ''}">${v.vip ? '👑 VIP' : 'FREE'}</span>
-            <span class="dur">${v.duration || 'HD'}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${v.title}</div>
-            <div class="card-meta">${v.views || '2.1K'} views • HD</div>
-          </div>
+
+      if (currentCat === 'football') {
+        box.innerHTML = `<div class="sec-title"><span>⚽ Football Live Streams</span><span style="color:#ef4444;font-size:11px;">● LIVE</span></div>` +
+          LIVE_FOOTBALL.map(f => `
+            <div class="live-card" onclick="playVideo('${f.embed}','${f.match}',false)">
+              <div>
+                <div class="live-teams">${f.match}</div>
+                <div class="live-sub">${f.league}</div>
+              </div>
+              <button class="watch-btn">WATCH</button>
+            </div>
+          `).join('');
+        return;
+      }
+
+      if (currentCat === 'movie') {
+        box.innerHTML = `<div class="sec-title"><span>🎬 Movie Rankings</span></div><div class="grid-3">` +
+          MOVIES.map((m, i) => `
+            <div class="card" onclick="playVideo('${m.embed}','${m.title}',false)">
+              <div class="thumb-wrap poster"><img src="${m.poster}" loading="lazy" /><div class="rank-num">${i+1}</div></div>
+              <div class="card-body"><div class="card-title">${m.title}</div><div class="card-meta">${m.year}</div></div>
+            </div>
+          `).join('') + `</div>`;
+        return;
+      }
+
+      if (currentCat === 'midnight') {
+        const list = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).filter(v => v.title.toLowerCase().includes(q));
+        box.innerHTML = `<div class="sec-title"><span>🌙 Midnight 18+ Exclusive</span><span style="color:var(--gold);font-size:11px;">VIP & FREE</span></div><div class="grid">` +
+          list.map(v => `
+            <div class="card" onclick="playVideo('${v.embed}','${v.title.replace(/'/g,"")}',${v.vip})">
+              <div class="thumb-wrap"><img src="${v.thumb}" loading="lazy" /><span class="badge ${v.vip?'vip':''}">${v.vip?'👑 VIP':'FREE'}</span><span class="dur">${v.duration||'HD'}</span></div>
+              <div class="card-body"><div class="card-title">${v.title}</div><div class="card-meta">${v.views||'2.3K'} views</div></div>
+            </div>
+          `).join('') + `</div>`;
+        return;
+      }
+
+      // Default Trending Home (Movies + Live Football + Short Clips)
+      box.innerHTML = `
+        <div class="sec-title"><span>⚽ Live Football</span><span style="font-size:11px;color:var(--green);cursor:pointer;" onclick="setCat('football', document.querySelectorAll('.cat-pill')[1])">See All ›</span></div>
+        <div class="live-card" onclick="playVideo('${LIVE_FOOTBALL[0].embed}','${LIVE_FOOTBALL[0].match}',false)">
+          <div><div class="live-teams">${LIVE_FOOTBALL[0].match}</div><div class="live-sub">${LIVE_FOOTBALL[0].league}</div></div>
+          <button class="watch-btn">LIVE</button>
         </div>
-      `).join('');
+        <div class="sec-title"><span>🎬 Movie Rankings</span><span style="font-size:11px;color:var(--green);cursor:pointer;" onclick="setCat('movie', document.querySelectorAll('.cat-pill')[2])">All ›</span></div>
+        <div class="grid-3">
+          ${MOVIES.slice(0,3).map((m,i) => `
+            <div class="card" onclick="playVideo('${m.embed}','${m.title}',false)">
+              <div class="thumb-wrap poster"><img src="${m.poster}" loading="lazy" /><div class="rank-num">${i+1}</div></div>
+              <div class="card-body"><div class="card-title">${m.title}</div></div>
+            </div>
+          `).join('')}
+        </div>
+        ${!familyMode ? `
+        <div class="sec-title"><span>🌙 Midnight 18+ Trending</span><span style="font-size:11px;color:#fb7185;cursor:pointer;" onclick="setCat('midnight', document.getElementById('cat-midnight'))">Open ›</span></div>
+        <div class="grid">
+          ${(typeof VIDEOS !== 'undefined' ? VIDEOS : []).slice(0,6).map(v => `
+            <div class="card" onclick="playVideo('${v.embed}','${v.title.replace(/'/g,"")}',${v.vip})">
+              <div class="thumb-wrap"><img src="${v.thumb}" loading="lazy" /><span class="badge ${v.vip?'vip':''}">${v.vip?'👑 VIP':'FREE'}</span></div>
+              <div class="card-body"><div class="card-title">${v.title}</div></div>
+            </div>
+          `).join('')}
+        </div>` : ''}
+      `;
     }
 
     function renderShort() {
-      const grid = document.getElementById('shortGrid');
       const list = (typeof VIDEOS !== 'undefined' ? VIDEOS : []).slice(0, 12);
-      grid.innerHTML = list.map(v => `
+      document.getElementById('shortGrid').innerHTML = list.map(v => `
         <div class="card" onclick="playVideo('${v.embed}','${v.title.replace(/'/g,"")}',${v.vip})">
-          <div class="thumb-wrap" style="aspect-ratio:9/14;">
-            <img src="${v.thumb}" loading="lazy" />
-            <span class="badge ${v.vip ? 'vip' : ''}">${v.vip ? 'VIP' : 'SHORT'}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${v.title}</div>
-          </div>
+          <div class="thumb-wrap poster"><img src="${v.thumb}" loading="lazy" /><span class="badge ${v.vip?'vip':''}">${v.vip?'VIP':'SHORT'}</span></div>
+          <div class="card-body"><div class="card-title">${v.title}</div></div>
         </div>
       `).join('');
     }
@@ -366,22 +822,22 @@
       const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
       if (['HABESH6M', 'HABESH1Y', 'HABESHVIP'].includes(code)) {
         localStorage.setItem('habesh_vip', 'true');
-        alert('✅ VIP / Premium Unlocked! Enjoy No Ads & Fast Server.');
+        alert('✅ VIP Unlocked! Enjoy No Ads, Fast Server & Midnight 18+.');
       } else {
-        alert('❌ Invalid code. Contact @Ssccuurr1 to get your VIP code.');
+        alert('❌ Invalid code. Contact @Ssccuurr1.');
       }
     }
 
     function buyZenoubit() {
       const amt = parseFloat(document.getElementById('coinAmount').value);
       if (isNaN(amt) || amt < 5 || amt > 5000) {
-        alert('⚠️ Minimum buy is 5 USDT and Maximum is 5,000 USDT.');
+        alert('⚠️ Min buy is 5 USDT, Max buy is 5,000 USDT.');
         return;
       }
-      alert(`🪙 Order for ${amt} USDT worth of Zenoubit Coin!\nSend ${amt} USDT (TRC20) to:\nTScdshDa6Hqha9dRs6pHzme5ViMaboTbbi\nThen send screenshot to @Ssccuurr1`);
+      alert(`🪙 Order: ${amt} USDT Zenoubit Coin\nSend USDT (TRC20) to:\nTScdshDa6Hqha9dRs6pHzme5ViMaboTbbi\nSend receipt to @Ssccuurr1`);
     }
 
-    document.addEventListener('DOMContentLoaded', filterHome);
+    document.addEventListener('DOMContentLoaded', () => { applyFamilyMode(); renderHome(); });
   </script>
 </body>
 </html>
