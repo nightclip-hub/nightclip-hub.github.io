@@ -240,89 +240,175 @@
     <div class="grid" id="shortGrid"></div>
   </div>
 
-  <!-- 3. SHOPPING TAB (Social Media Marketplace like Janomarket) -->
+  <!-- 3. SHOPPING TAB (Full Jano Market Style) -->
   <div id="view-shop" class="view">
-    <div style="background:linear-gradient(135deg,#0f172a,#1e1b4b);border:1px solid #6366f1;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+    <!-- Top Header Bar with Balance -->
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#141a29;border:1px solid #243047;border-radius:12px;padding:10px 12px;margin-bottom:10px;">
       <div>
-        <div style="font-size:14px;font-weight:900;color:#fff;">🛍️ Social Media Market</div>
-        <div style="font-size:11px;color:#cbd5e1;">Buy & Sell Telegram, TikTok, IG, FB & YouTube</div>
+        <div style="font-size:15px;font-weight:900;color:#fbbf24;">Jano-Style Market</div>
+        <div style="font-size:10px;color:#94a3b8;">Buy & Sell Social Channels Safely</div>
       </div>
-      <button onclick="openAuthModal()" id="shopAuthBtn" style="background:#10b981;color:#000;border:none;padding:7px 11px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">Register / Login</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button onclick="openBankModal('Quick Deposit', 0)" style="background:#1e293b;border:1px solid #fbbf24;color:#fbbf24;padding:5px 10px;border-radius:18px;font-size:11px;font-weight:800;cursor:pointer;">🪙 <span id="jmBalTop">0</span> ETB</button>
+        <button onclick="openAuthModal()" id="shopAuthBtn" style="background:#10b981;color:#000;border:none;padding:5px 9px;border-radius:8px;font-size:10px;font-weight:800;cursor:pointer;">Login</button>
+      </div>
     </div>
 
-    <!-- Platform Filter Pills -->
-    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none;">
-      <button class="cat-pill active" onclick="filterMarket('all', this)">All</button>
-      <button class="cat-pill" onclick="filterMarket('Telegram', this)">Telegram</button>
-      <button class="cat-pill" onclick="filterMarket('TikTok', this)">TikTok</button>
-      <button class="cat-pill" onclick="filterMarket('Instagram', this)">Instagram</button>
-      <button class="cat-pill" onclick="filterMarket('Facebook', this)">Facebook</button>
-      <button class="cat-pill" onclick="filterMarket('YouTube', this)">YouTube</button>
+    <!-- Sub Tabs: Marketplace | Dashboard | Sell -->
+    <div style="display:flex;gap:6px;margin-bottom:12px;">
+      <button onclick="jmTab('market')" id="jm-btn-market" style="flex:1;padding:8px;border-radius:8px;border:none;background:#10b981;color:#000;font-weight:800;font-size:12px;cursor:pointer;">🛒 Marketplace</button>
+      <button onclick="jmTab('dash')" id="jm-btn-dash" style="flex:1;padding:8px;border-radius:8px;border:1px solid #243047;background:#141a29;color:#fff;font-weight:800;font-size:12px;cursor:pointer;">📊 Dashboard</button>
+      <button onclick="jmTab('sell')" id="jm-btn-sell" style="flex:1;padding:8px;border-radius:8px;border:1px solid #f59e0b;background:rgba(245,158,11,0.15);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer;">➕ Sell</button>
     </div>
 
-    <!-- Post Listing Button -->
-    <button class="btn-primary btn-gold" style="margin:0 0 12px 0;" onclick="openPostModal()">➕ Post Your Channel / Page For Sale</button>
+    <!-- A. MARKETPLACE SUB-VIEW -->
+    <div id="jm-market">
+      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none;">
+        <button class="cat-pill active" onclick="filterMarket('all', this)">All</button>
+        <button class="cat-pill" onclick="filterMarket('TikTok', this)">TikTok</button>
+        <button class="cat-pill" onclick="filterMarket('Telegram', this)">Telegram</button>
+        <button class="cat-pill" onclick="filterMarket('Instagram', this)">Instagram</button>
+        <button class="cat-pill" onclick="filterMarket('YouTube', this)">YouTube</button>
+        <button class="cat-pill" onclick="filterMarket('Facebook', this)">Facebook</button>
+      </div>
+      <div id="marketGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
 
-    <!-- Marketplace Listings Grid -->
-    <div id="marketGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
-
-    <!-- Auth Modal (Email or Phone Registration) -->
-    <div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:16px;">
-      <div style="background:#141a29;border:1px solid #334155;border-radius:14px;padding:18px;width:100%;max-width:360px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="font-size:15px;font-weight:800;">👤 Register / Login</h3>
-          <button onclick="document.getElementById('authModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+    <!-- B. DASHBOARD SUB-VIEW (Matches your Jano Market Dashboard screenshots) -->
+    <div id="jm-dash" style="display:none;">
+      <div style="font-size:14px;font-weight:800;color:#fbbf24;margin-bottom:10px;" id="jmWelcome">Welcome back, Guest</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#10b981;"><span>$ Balance</span><span>Live</span></div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;" id="jmDashBal">0 ETB</div>
         </div>
-        <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Register with Email or Phone Number to buy or sell accounts.</p>
-        <input type="text" id="regName" class="field" placeholder="Full Name or Shop Name" />
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#fbbf24;"><span>↗ Income</span><span>Live</span></div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;">0 ETB</div>
+        </div>
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#38bdf8;"><span>🛍 Sold Channels</span><span>Live</span></div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;">0</div>
+        </div>
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#a78bfa;"><span>📈 Total Channel</span><span>Live</span></div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;" id="jmTotalCh">0</div>
+        </div>
+        <div style="background:#141a29;border:1px solid #243047;border-radius:12px;padding:12px;grid-column:span 2;">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#fb923c;"><span>≡ Pending for sale</span><span>Live</span></div>
+          <div style="font-size:18px;font-weight:900;margin-top:6px;" id="jmPending">0</div>
+        </div>
+      </div>
+      <button class="btn-primary btn-gold" style="margin-top:12px;" onclick="openBankModal('Account Top-Up', 0)">⚡ Quick Deposit (ETB / USDT)</button>
+    </div>
+
+    <!-- C. SELL SUB-VIEW (Matches your 3-Step Channel Info form) -->
+    <div id="jm-sell" style="display:none;background:#141a29;border:1px solid #243047;border-radius:12px;padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div>
+          <div style="font-size:14px;font-weight:900;color:#fff;">CHANNEL INFORMATION</div>
+          <div style="font-size:10px;color:#94a3b8;">01 Channel Info • 02 Contact • 03 Pricing</div>
+        </div>
+        <span style="background:#1e293b;color:#38bdf8;font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;">STEP 01</span>
+      </div>
+      <select id="pPlatform" class="field">
+        <option value="TikTok">TikTok Account</option>
+        <option value="Telegram">Telegram Channel</option>
+        <option value="Instagram">Instagram Page</option>
+        <option value="YouTube">YouTube Channel</option>
+        <option value="Facebook">Facebook Page</option>
+      </select>
+      <input type="text" id="pTitle" class="field" placeholder="Channel Name / Title (e.g. miki 19)" />
+      <input type="text" id="pLink" class="field" placeholder="Channel URL / @username" />
+      <select id="pCat" class="field">
+        <option value="Entertainment">Entertainment</option>
+        <option value="Business">Business</option>
+        <option value="News & Tech">News & Tech</option>
+        <option value="Education">Education</option>
+      </select>
+      <input type="text" id="pFollowers" class="field" placeholder="Followers (e.g. 59K)" />
+      <input type="text" id="pLikes" class="field" placeholder="Total Likes / Reach (e.g. 638K)" />
+      <input type="number" id="pPrice" class="field" placeholder="Price in ETB (e.g. 19500)" />
+      <select id="pMonet" class="field">
+        <option value="Not Monetized">Not Monetized</option>
+        <option value="Monetized">● Monetized</option>
+      </select>
+      <textarea id="pDesc" class="field" rows="2" placeholder="Describe your channel (Plain text only)"></textarea>
+      <button class="btn-primary" style="background:#ef4444;color:#fff;" onclick="addMarketListing()">Publish Channel For Sale →</button>
+    </div>
+
+    <!-- DEPOSIT REQUIRED MODAL (Step 1: Price Breakdown) -->
+    <div id="depReqModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:260;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#1c2436;border:1px solid #334155;border-radius:16px;padding:18px;width:100%;max-width:360px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:10px;color:#94a3b8;font-weight:800;">DEPOSIT REQUIRED</div>
+            <div id="drTitle" style="font-size:15px;font-weight:900;color:#fff;">Channel</div>
+          </div>
+          <button onclick="document.getElementById('depReqModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
+        </div>
+        <div style="background:#111827;border:1px solid #243047;border-radius:12px;padding:12px;margin:12px 0;">
+          <div style="font-size:10px;color:#94a3b8;font-weight:800;margin-bottom:8px;">PRICE BREAKDOWN</div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:900;margin-bottom:6px;">
+            <span>Total</span><span id="drTotal">0 ETB</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;">
+            <span>Your balance</span><span style="color:#fbbf24;font-weight:800;" id="drBal">0 ETB</span>
+          </div>
+        </div>
+        <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:10px;font-size:11px;color:#fcd34d;margin-bottom:12px;">
+          ⚠️ Sorry, you don't have enough balance. You need <b id="drNeed">0 ETB</b> more. Please deposit first.
+        </div>
+        <button class="btn-primary" style="background:linear-gradient(90deg,#7f1d1d,#b91c1c);color:#fff;" onclick="document.getElementById('depReqModal').style.display='none';openBankModal(activeOrder.title, activeOrder.priceNum);">+ Deposit</button>
+        <button class="btn-primary" style="background:#243047;margin-top:8px;" onclick="document.getElementById('depReqModal').style.display='none'">Close</button>
+      </div>
+    </div>
+
+    <!-- SELECT BANK MODAL (Step 2: CBE / Telebirr / Dashen / Awash / USDT) -->
+    <div id="bankModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:270;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#1c2436;border:1px solid #334155;border-radius:16px;padding:18px;width:100%;max-width:360px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <div style="font-size:10px;color:#94a3b8;font-weight:800;">SELECT BANK (DEPOSIT NOW)</div>
+            <div id="bmSub" style="font-size:14px;font-weight:900;color:#fff;">Top Up Balance</div>
+          </div>
+          <span style="background:rgba(16,185,129,0.15);color:#10b981;font-size:10px;font-weight:800;padding:3px 8px;border-radius:12px;">🛡 0% Fee</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
+          <button onclick="goDeposit('CBE Transfer')" style="background:linear-gradient(135deg,#2e1065,#4c1d95);border:1px solid #7c3aed;border-radius:10px;padding:12px 8px;color:#fff;text-align:left;cursor:pointer;">
+            <div style="font-size:13px;font-weight:900;">CBE</div>
+            <div style="font-size:10px;color:#c4b5fd;">CBE Transfer</div>
+          </button>
+          <button onclick="goDeposit('Telebirr Mobile Money')" style="background:linear-gradient(135deg,#064e3b,#065f46);border:1px solid #10b981;border-radius:10px;padding:12px 8px;color:#fff;text-align:left;cursor:pointer;">
+            <div style="font-size:13px;font-weight:900;">Telebirr</div>
+            <div style="font-size:10px;color:#6ee7b7;">Mobile Money</div>
+          </button>
+          <button onclick="goDeposit('Dashen Bank')" style="background:linear-gradient(135deg,#172554,#1e3a8a);border:1px solid #3b82f6;border-radius:10px;padding:12px 8px;color:#fff;text-align:left;cursor:pointer;">
+            <div style="font-size:13px;font-weight:900;">Dashen Bank</div>
+            <div style="font-size:10px;color:#93c5fd;">Bank Transfer</div>
+          </button>
+          <button onclick="goDeposit('Awash Bank')" style="background:linear-gradient(135deg,#431407,#7c2d12);border:1px solid #f97316;border-radius:10px;padding:12px 8px;color:#fff;text-align:left;cursor:pointer;">
+            <div style="font-size:13px;font-weight:900;">Awash Bank</div>
+            <div style="font-size:10px;color:#fdba74;">National Transfer</div>
+          </button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:10px;">
+          <span style="color:#94a3b8;">Opens @Ssccuurr1 directly</span>
+          <span onclick="goDeposit('USDT (TRC20): TScdshDa6Hqha9dRs6pHzme5ViMaboTbbi')" style="color:#fbbf24;font-weight:800;cursor:pointer;">USDT / Crypto →</span>
+        </div>
+        <button class="btn-primary" style="background:#243047;" onclick="document.getElementById('bankModal').style.display='none'">Close</button>
+      </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:280;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#141a29;border:1px solid #334155;border-radius:14px;padding:18px;width:100%;max-width:360px;">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:8px;">👤 Register / Login</h3>
+        <input type="text" id="regName" class="field" placeholder="Full Name" />
         <input type="text" id="regContact" class="field" placeholder="Email or Phone (+251...)" />
         <input type="password" id="regPass" class="field" placeholder="Password" />
-        <button class="btn-primary" style="background:#10b981;color:#000;" onclick="saveUser()">Continue & Save Account</button>
-        <button class="btn-primary" style="background:#334155;margin-top:6px;" onclick="logoutUser()">Log out</button>
-      </div>
-    </div>
-
-    
-    <!-- Deposit Payment Modal (Buy Flow) -->
-    <div id="depositModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:250;align-items:center;justify-content:center;padding:16px;">
-      <div style="background:#141a29;border:1px solid #10b981;border-radius:14px;padding:18px;width:100%;max-width:360px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="font-size:15px;font-weight:900;color:#10b981;">💰 Deposit Payment</h3>
-          <button onclick="document.getElementById('depositModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
-        </div>
-        <div id="depItemInfo" style="background:#0b0f19;border:1px solid #243047;border-radius:8px;padding:10px;font-size:12px;margin-bottom:10px;"></div>
-        <div style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:6px;">Select Deposit Method:</div>
-        <select id="depMethod" class="field" onchange="updateDepInstructions()" style="margin-top:0;">
-          <option value="CBE">🇪🇹 CBE / Birr</option>
-          <option value="MPESA">🇪🇹 M-Pesa / Telebirr</option>
-          <option value="USDT">💵 USDT (TRC20)</option>
-        </select>
-        <div id="depInstructions" style="font-size:11px;color:#cbd5e1;background:#1e293b;padding:8px 10px;border-radius:8px;margin-top:8px;line-height:1.4;"></div>
-        <input type="text" id="depTxId" class="field" placeholder="Enter Transaction ID / Ref Number" />
-        <input type="text" id="depBuyerTg" class="field" placeholder="Your Telegram @username or Phone" />
-        <button class="btn-primary" style="background:#10b981;color:#000;" onclick="confirmDeposit()">✅ Confirm Deposit & Notify Escrow</button>
-      </div>
-    </div>
-
-    <!-- Post Account Modal -->
-    <div id="postModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:16px;">
-      <div style="background:#141a29;border:1px solid #f59e0b;border-radius:14px;padding:18px;width:100%;max-width:360px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="font-size:15px;font-weight:800;color:#fbbf24;">➕ Sell Social Media Account</h3>
-          <button onclick="document.getElementById('postModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
-        </div>
-        <select id="pPlatform" class="field">
-          <option value="Telegram">Telegram Channel / Group</option>
-          <option value="TikTok">TikTok Account</option>
-          <option value="Instagram">Instagram Page</option>
-          <option value="Facebook">Facebook Page</option>
-          <option value="YouTube">YouTube Channel</option>
-        </select>
-        <input type="text" id="pTitle" class="field" placeholder="Title (e.g. 25K Active Comedy TikTok)" />
-        <input type="text" id="pFollowers" class="field" placeholder="Followers / Subscribers (e.g. 25K)" />
-        <input type="text" id="pPrice" class="field" placeholder="Price (e.g. 12,000 Birr or $100)" />
-        <input type="text" id="pLink" class="field" placeholder="Username / Link (e.g. @mychannel)" />
-        <button class="btn-primary btn-gold" onclick="addMarketListing()">Publish Listing</button>
+        <button class="btn-primary" style="background:#10b981;color:#000;" onclick="saveUser()">Save & Continue</button>
+        <button class="btn-primary" style="background:#334155;margin-top:6px;" onclick="document.getElementById('authModal').style.display='none'">Close</button>
       </div>
     </div>
   </div>
@@ -1031,6 +1117,131 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
       alert('✅ Deposit submitted! Redirecting to @Ssccuurr1 to verify & complete transfer.');
       window.open('https://t.me/Ssccuurr1?text=' + msg, '_blank');
     }
+  </script>
+
+
+  <script>
+    const jmDefaults = [
+      { platform: "TikTok", title: "miki 19", category: "Business", followers: "59K", likes: "638K", priceNum: 19500, badge: "Very Good Price", link: "@miki19" },
+      { platform: "TikTok", title: "awra sabbe12", category: "Entertainment", followers: "62K", likes: "608K", priceNum: 16899, badge: "Very Good Price", link: "@awrasabbe12" },
+      { platform: "Telegram", title: "Habesh Tech & News", category: "News & Tech", followers: "18.5K", likes: "Active", priceNum: 14000, badge: "Verified", link: "@Ssccuurr1" },
+      { platform: "Instagram", title: "Addis Lifestyle Page", category: "Entertainment", followers: "15K", likes: "120K", priceNum: 11500, badge: "Active", link: "@Ssccuurr1" }
+    ];
+    let jmPlat = 'all';
+    let activeOrder = { title: 'Account', priceNum: 0 };
+
+    function jmTab(t) {
+      ['market','dash','sell'].forEach(k => {
+        document.getElementById('jm-' + k).style.display = (k === t) ? 'block' : 'none';
+      });
+      if (t === 'dash') {
+        const saved = JSON.parse(localStorage.getItem('market_listings') || '[]');
+        document.getElementById('jmTotalCh').textContent = saved.length;
+        document.getElementById('jmPending').textContent = saved.length;
+      }
+    }
+
+    function getListings() {
+      const saved = JSON.parse(localStorage.getItem('market_listings') || '[]');
+      return [...saved, ...jmDefaults];
+    }
+
+    function filterMarket(p, el) {
+      jmPlat = p;
+      el.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderMarket();
+    }
+
+    function renderMarket() {
+      const grid = document.getElementById('marketGrid');
+      if (!grid) return;
+      const items = getListings().filter(i => jmPlat === 'all' || i.platform === jmPlat);
+      grid.innerHTML = items.map(i => `
+        <div style="background:#1c2436;border:1px solid #2c3852;border-radius:14px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="background:#2563eb;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;">NEW</span>
+              <span style="font-size:14px;font-weight:900;color:#fff;">${i.title}</span>
+            </div>
+            <span style="font-size:10px;color:#38bdf8;font-weight:700;">${i.platform}</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <span style="background:#243047;color:#cbd5e1;font-size:10px;padding:2px 7px;border-radius:6px;">${i.category || 'General'}</span>
+            <span style="background:rgba(16,185,129,0.15);color:#10b981;font-size:10px;padding:2px 7px;border-radius:6px;">${i.badge || 'Active'}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#111827;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:11px;">
+            <div><b style="color:#fff;">${i.followers}</b><br><span style="color:#94a3b8;font-size:9px;">Followers</span></div>
+            <div><b style="color:#fff;">${i.likes || 'High'}</b><br><span style="color:#94a3b8;font-size:9px;">Likes / Reach</span></div>
+            <span style="color:#10b981;font-weight:800;font-size:10px;">● ACTIVE</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:16px;font-weight:900;color:#fff;">${Number(i.priceNum || 0).toLocaleString()} ETB</div>
+            <button onclick="openDepReq('${i.title.replace(/'/g,"")}', ${Number(i.priceNum || 0)})" style="background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">🛒 Buy</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDepReq(title, priceNum) {
+      activeOrder = { title, priceNum };
+      const bal = 0;
+      const need = Math.max(0, priceNum - bal);
+      document.getElementById('drTitle').textContent = title;
+      document.getElementById('drTotal').textContent = priceNum.toLocaleString() + ' ETB';
+      document.getElementById('drBal').textContent = bal + ' ETB';
+      document.getElementById('drNeed').textContent = need.toLocaleString() + ' ETB';
+      document.getElementById('depReqModal').style.display = 'flex';
+    }
+
+    function openBankModal(title, amount) {
+      document.getElementById('bmSub').textContent = amount > 0 ? (title + ' — ' + amount.toLocaleString() + ' ETB') : 'Quick Deposit (0% Fee)';
+      document.getElementById('bankModal').style.display = 'flex';
+    }
+
+    function goDeposit(method) {
+      const msg = encodeURIComponent(`💰 DEPOSIT REQUEST\nItem: ${activeOrder.title}\nAmount: ${activeOrder.priceNum > 0 ? activeOrder.priceNum.toLocaleString() + ' ETB' : 'Balance Top-Up'}\nMethod: ${method}`);
+      document.getElementById('bankModal').style.display = 'none';
+      window.open('https://t.me/Ssccuurr1?text=' + msg, '_blank');
+    }
+
+    function updateAuthBtn() {
+      const u = JSON.parse(localStorage.getItem('market_user') || 'null');
+      const btn = document.getElementById('shopAuthBtn');
+      const wel = document.getElementById('jmWelcome');
+      if (btn) btn.textContent = u ? u.name.split(' ')[0] : 'Login';
+      if (wel) wel.textContent = 'Welcome back, ' + (u ? u.name : 'Guest');
+    }
+
+    function openAuthModal() { document.getElementById('authModal').style.display = 'flex'; }
+    function saveUser() {
+      const name = document.getElementById('regName').value.trim();
+      const contact = document.getElementById('regContact').value.trim();
+      const pass = document.getElementById('regPass').value.trim();
+      if (!name || !contact || !pass) { alert('Please fill all fields.'); return; }
+      localStorage.setItem('market_user', JSON.stringify({ name, contact }));
+      document.getElementById('authModal').style.display = 'none';
+      updateAuthBtn();
+    }
+
+    function addMarketListing() {
+      const platform = document.getElementById('pPlatform').value;
+      const title = document.getElementById('pTitle').value.trim();
+      const category = document.getElementById('pCat').value;
+      const followers = document.getElementById('pFollowers').value.trim();
+      const likes = document.getElementById('pLikes').value.trim();
+      const priceNum = parseInt(document.getElementById('pPrice').value, 10);
+      const link = document.getElementById('pLink').value.trim();
+      if (!title || !followers || !priceNum) { alert('Please fill Title, Followers & Price.'); return; }
+      const saved = JSON.parse(localStorage.getItem('market_listings') || '[]');
+      saved.unshift({ platform, title, category, followers, likes: likes || 'Active', priceNum, badge: 'New Listing', link });
+      localStorage.setItem('market_listings', JSON.stringify(saved));
+      alert('✅ Channel listed in Marketplace!');
+      jmTab('market');
+      renderMarket();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { updateAuthBtn(); renderMarket(); });
   </script>
 
 </body>
