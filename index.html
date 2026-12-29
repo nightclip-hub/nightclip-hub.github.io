@@ -282,6 +282,28 @@
       </div>
     </div>
 
+    
+    <!-- Deposit Payment Modal (Buy Flow) -->
+    <div id="depositModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:250;align-items:center;justify-content:center;padding:16px;">
+      <div style="background:#141a29;border:1px solid #10b981;border-radius:14px;padding:18px;width:100%;max-width:360px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="font-size:15px;font-weight:900;color:#10b981;">💰 Deposit Payment</h3>
+          <button onclick="document.getElementById('depositModal').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+        <div id="depItemInfo" style="background:#0b0f19;border:1px solid #243047;border-radius:8px;padding:10px;font-size:12px;margin-bottom:10px;"></div>
+        <div style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:6px;">Select Deposit Method:</div>
+        <select id="depMethod" class="field" onchange="updateDepInstructions()" style="margin-top:0;">
+          <option value="CBE">🇪🇹 CBE / Birr</option>
+          <option value="MPESA">🇪🇹 M-Pesa / Telebirr</option>
+          <option value="USDT">💵 USDT (TRC20)</option>
+        </select>
+        <div id="depInstructions" style="font-size:11px;color:#cbd5e1;background:#1e293b;padding:8px 10px;border-radius:8px;margin-top:8px;line-height:1.4;"></div>
+        <input type="text" id="depTxId" class="field" placeholder="Enter Transaction ID / Ref Number" />
+        <input type="text" id="depBuyerTg" class="field" placeholder="Your Telegram @username or Phone" />
+        <button class="btn-primary" style="background:#10b981;color:#000;" onclick="confirmDeposit()">✅ Confirm Deposit & Notify Escrow</button>
+      </div>
+    </div>
+
     <!-- Post Account Modal -->
     <div id="postModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;align-items:center;justify-content:center;padding:16px;">
       <div style="background:#141a29;border:1px solid #f59e0b;border-radius:14px;padding:18px;width:100%;max-width:360px;">
@@ -917,7 +939,7 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
           <div style="font-size:13px;font-weight:800;color:#fff;">${i.title}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
             <div style="font-size:14px;font-weight:900;color:#10b981;">${i.price}</div>
-            <button onclick="window.open('https://t.me/Ssccuurr1','_blank')" style="background:#f59e0b;color:#000;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">Buy via Escrow</button>
+            <button onclick="openDepositModal('${i.platform}','${i.title.replace(/'/g,"")}','${i.price}')" style="background:#10b981;color:#000;border:none;padding:6px 14px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;">Buy Now</button>
           </div>
         </div>
       `).join('');
@@ -969,6 +991,46 @@ cd ~/velvet-stream && cat << 'EOF' > index.html
     }
 
     document.addEventListener('DOMContentLoaded', () => { updateAuthBtn(); renderMarket(); });
+  </script>
+
+
+  <script>
+    let activeOrder = {};
+    function openDepositModal(platform, title, price) {
+      activeOrder = { platform, title, price };
+      document.getElementById('depItemInfo').innerHTML = `
+        <div><b>Item:</b> ${title} (${platform})</div>
+        <div style="color:#10b981;font-size:14px;font-weight:900;margin-top:4px;">Deposit Amount: ${price}</div>
+      `;
+      updateDepInstructions();
+      document.getElementById('depositModal').style.display = 'flex';
+    }
+    function updateDepInstructions() {
+      const m = document.getElementById('depMethod').value;
+      const box = document.getElementById('depInstructions');
+      if (m === 'USDT') {
+        box.innerHTML = 'Send exact amount in <b>USDT (TRC20)</b> to:<br><code style="color:#fbbf24;word-break:break-all;">TScdshDa6Hqha9dRs6pHzme5ViMaboTbbi</code>';
+      } else if (m === 'MPESA') {
+        box.innerHTML = 'Send <b>' + (activeOrder.price || '') + '</b> via <b>M-Pesa / Telebirr</b>.<br>Contact <b>@Ssccuurr1</b> if you need the exact phone number.';
+      } else {
+        box.innerHTML = 'Send <b>' + (activeOrder.price || '') + '</b> via <b>CBE Bank</b>.<br>Contact <b>@Ssccuurr1</b> to confirm the account number.';
+      }
+    }
+    function confirmDeposit() {
+      const tx = document.getElementById('depTxId').value.trim();
+      const tg = document.getElementById('depBuyerTg').value.trim();
+      const m = document.getElementById('depMethod').value;
+      if (!tx || !tg) {
+        alert('⚠️ Please enter both Transaction ID and your Telegram/Phone.');
+        return;
+      }
+      const msg = encodeURIComponent(
+        `💰 NEW ESCROW DEPOSIT\nItem: ${activeOrder.title} (${activeOrder.platform})\nAmount: ${activeOrder.price}\nMethod: ${m}\nTx ID: ${tx}\nBuyer: ${tg}`
+      );
+      document.getElementById('depositModal').style.display = 'none';
+      alert('✅ Deposit submitted! Redirecting to @Ssccuurr1 to verify & complete transfer.');
+      window.open('https://t.me/Ssccuurr1?text=' + msg, '_blank');
+    }
   </script>
 
 </body>
